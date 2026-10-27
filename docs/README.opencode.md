@@ -106,11 +106,11 @@ OpenCode 使用基于 Git 的包声明安装 Superpowers。某些 OpenCode 和 B
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.0.0-zh.1"]
+  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.0.1-zh.1"]
 }
 ```
 
-上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.0.0-zh.1`
+上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.0.1-zh.1`
 或更高版本；`v6.3.0-zh.1` 及之前版本只能在 V1 上加载。
 
 ## 工作原理

@@ -91,11 +91,11 @@ V2 的 `plugins` 键使用相同格式）：
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.0.0-zh.1"]
+  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.0.1-zh.1"]
 }
 ```
 
-上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.0.0-zh.1` 或更高版本；`v6.3.0-zh.1` 及更早的版本只能在 V1 上加载。
+上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.0.1-zh.1` 或更高版本；`v6.3.0-zh.1` 及更早的版本只能在 V1 上加载。
 
 <a id="troubleshooting"></a>
 

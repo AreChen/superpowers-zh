@@ -12,7 +12,7 @@
 
 **必备背景知识：** 在使用本技能之前，你必须理解 superpowers:test-driven-development。该技能定义了基本的 RED-GREEN-REFACTOR 循环。本技能提供技能专用的测试格式（压力场景、合理化辩解表）。
 
-**完整的演练示例：** 有关测试 CLAUDE.md 文档变体的完整测试活动，请参阅 examples/CLAUDE_MD_TESTING.md。
+**完整的演练示例：** 有关测试 CLAUDE.md 文档变体的完整测试活动，请参阅本目录中的 CLAUDE_MD_TESTING.md。
 
 ## 何时使用
 
@@ -138,7 +138,7 @@ C) 现在编写测试（30 分钟），然后提交
 
 **最佳测试会组合 3+ 种压力。**
 
-**为什么有效：** 关于权威、稀缺和承诺原则如何增加服从压力的研究，请参阅 persuasion-principles.md（位于 writing-skills 目录中）。
+**为什么有效：** 关于权威、稀缺和承诺原则如何增加服从压力的研究，请参阅 persuasion-principles.md（位于本目录中）。
 
 ### 良好场景的关键要素
 

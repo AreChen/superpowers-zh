@@ -6,12 +6,12 @@ Superpowers 是一套面向编程 Agent 的完整软件开发方法论。它由�
 
 ## 版本对齐
 
-- **当前中文发行版：** `v7.0.0-zh.1`
-- **对齐的上游正式版：** [`obra/superpowers v7.0.0`](https://github.com/obra/superpowers/releases/tag/v7.0.0)
-- **上游基线提交：** [`bb92a777`](https://github.com/obra/superpowers/commit/bb92a77741419a4ab5f06e711a283343f1ada0c3)
-- **对齐日期：** 2026-10-13
+- **当前中文发行版：** `v7.0.1-zh.1`
+- **对齐的上游正式版：** [`obra/superpowers v7.0.1`](https://github.com/obra/superpowers/releases/tag/v7.0.1)
+- **上游基线提交：** [`2ce8aa15`](https://github.com/obra/superpowers/commit/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b)
+- **对齐日期：** 2026-10-27
 
-版本号中的 `zh.1` 表示：功能基线与上游 `v7.0.0` 对齐，这是该基线上的第 1 个中文发行版。后续同步新的上游版本时，会先更新前三段版本号，再从 `zh.1` 重新开始计数。
+版本号中的 `zh.1` 表示：功能基线与上游 `v7.0.1` 对齐，这是该基线上的第 1 个中文发行版。后续同步新的上游版本时，会先更新前三段版本号，再从 `zh.1` 重新开始计数。
 
 ## 目录
 
@@ -412,13 +412,13 @@ Superpowers 由 [Jesse Vincent](https://blog.fsck.com) 和 [Prime Radiant](https
 
 ## 参与贡献
 
-本项目跟随上游 Superpowers 的总体贡献原则。通常不接受随意新增技能；任何技能修改都必须能在项目支持的编程 Agent 和主要操作系统上正常工作。
+本项目跟随上游 Superpowers 的总体贡献原则。通常不接受随意新增技能；任何技能修改都必须能在项目支持的编程 Agent 和主要操作系统上正常工作。除非维护者明确要求，否则不接受由 Agent 编写、用于修复他人所提问题的 PR；即使你遇到了相同问题，也请先在现有问题单中补充自己的报告。
 
 1. Fork [AreChen/superpowers-zh](https://github.com/AreChen/superpowers-zh)。
 2. 同步最新的 `main` 分支。
 3. 为你的改动创建独立分支。
 4. 创建或修改技能时，遵循 `writing-skills` 技能完成编写和测试。
-5. 向 `main` 提交 PR，并完整填写 PR 模板。
+5. 向 `main` 提交 PR，并完整填写 PR 模板中的每一部分，包括由人类用自己的话撰写的摘要。
 
 技能行为测试使用 [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/) 中的 drill 评测框架，将其克隆到 `evals/` 后可按 `evals/README.md` 配置。插件基础设施测试位于 `tests/`，通过对应的 `run-*.sh` 或 `npm test` 运行。
 

@@ -34,11 +34,11 @@ gh issue create --repo obra/superpowers --title "<title>" --body-file <path> \
 `gh` 无法附加文件：issue 创建后，给人类伙伴诊断包路径，
 让其通过浏览器附加。
 
-没有 `gh` 时，提供使用 `diagnosis_report.md` 模板的预填链接；
-该模板会为任何报告者应用这两个标签：
+没有 `gh` 时，提供使用 `bug_report.md` 模板的预填链接；
+该模板会为任何报告者应用 `bug` 标签：
 
 ```
-https://github.com/obra/superpowers/issues/new?template=diagnosis_report.md&title=<url-encoded title>&body=<url-encoded body>
+https://github.com/obra/superpowers/issues/new?template=bug_report.md&title=<url-encoded title>&body=<url-encoded body>
 ```
 
 GitHub 会拒绝长度超过约 8,000 个字符的 URL；超出时只在链接中

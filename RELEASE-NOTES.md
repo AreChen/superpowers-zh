@@ -1,5 +1,23 @@
 # Superpowers Release Notes
 
+## v7.0.1-zh.1（2026-10-27）
+
+### 上游版本对齐
+
+- **对齐官方版本：** [`obra/superpowers v7.0.1`](https://github.com/obra/superpowers/releases/tag/v7.0.1)。
+- **上游基线提交：** [`2ce8aa15d05bd57213e6f746f953aafb7ded7a8b`](https://github.com/obra/superpowers/commit/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b)。
+- **中文发行序号：** `zh.1`，表示这是上游 `v7.0.1` 基线上的第 1 个中文发行版。
+
+### 同步内容
+
+- 按上游变更逐项对应翻译，不额外改造技能流程，保留技能标识、命令、接口及状态值。
+- `brainstorming` 先阅读已有项目与上下文，再针对未决问题提问；仅在自动触发时提供跳过提问的选项。先比较方案、让用户选择，再编写并审批设计文档；小改动使用简短设计文档。
+- `subagent-driven-development` 将修复循环、最终审查、报告处理、恢复、预检、批处理及无法验证事项拆到 `references/`，在相应步骤重新读取，保留五轮修复上限。
+- `writing-skills` 将发现机制、模板、防止合理化和流程图指导移入 `references/`，同步迁移配套资料；`executing-plans` 删除重复的工作流示例。
+- `diagnosing-superpowers` 要求报告写明提交者、人类伙伴的请求及人类亲自撰写的摘要；摘要仍是占位内容时不得提交，预填链接改用 Bug Report 模板。
+- 同步关联的问题/PR 模板和 README 贡献说明，保留中文分叉现有仓库配置。
+- 同步技能体积检查与可视化服务器文件监听测试修正；全部发行清单和 OpenCode 固定版本安装示例更新至 `7.0.1-zh.1`。
+
 ## v7.0.0-zh.1（2026-10-13）
 
 ### 上游版本对齐
