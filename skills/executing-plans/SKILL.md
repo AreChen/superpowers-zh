@@ -79,7 +79,7 @@ digraph process {
 
 工作区和进度账本与 superpowers:subagent-driven-development 共享——相同的目录，相同的格式——因此，计划可以在执行途中更换执行者，新执行者能从同一份进度账本接着执行。
 
-- 每份计划都有自己的工作区：在技能启动时，运行 `../subagent-driven-development/scripts/sdd-workspace PLAN_FILE`——它会打印该计划被 git 忽略的目录（`<repo-root>/.superpowers/sdd/<plan-basename>/`），本计划的所有产物都放在这里：进度账本、简报、审查包。其他计划的目录绝不属于你的读写范围。
+- 每份计划各有工作区：技能启动时，运行 `../subagent-driven-development/scripts/sdd-workspace PLAN_FILE`，在当前工作树中使用绝对路径。它会打印计划被 git 忽略的目录（`<repo-root>/.superpowers/sdd/<plan-basename>/`），存放本计划的所有产物：进度账本、简报、审查包。其他计划的目录绝不可读写。
 - 在 `<workspace>/progress.md` 检查本计划的进度账本。如果第一行指定的是你的计划文件，那么带有 `Task <N>: complete` 行的任务就是 DONE——不要重做；从第一个没有该行的任务继续。即使你的上下文已经不记得创建过那些提交，它们仍然存在于 git 中：在上下文压缩后，相比自己的回忆，应相信进度账本和 `git log`。如果进度账本第一行指定的是另一份计划文件，那就是其他计划的进度：不要动它，重新创建你自己的进度账本。
 - 创建进度账本，并将其身份标识作为第一行：`# SDD ledger — plan: <plan file path>`。
 - `git clean -fdx` 会摧毁工作区（它是被 git 忽略的临时存储区）；如果发生这种情况，从 `git log` 恢复。
@@ -96,7 +96,7 @@ digraph process {
 
 ### 1. 接手任务
 
-- 运行本技能的 `scripts/task-start PLAN_FILE N`。它会在一次调用中打印简报路径和 BASE（用于划定该任务提交范围的起始提交）。每个任务都要阅读简报，包括那些你在准备阶段就记得的任务：你记得的是摘要，简报中才有准确的值、签名和测试用例。
+- 运行本技能的 `scripts/task-start PLAN_FILE N`，在当前工作树中使用绝对路径。一次调用即打印简报路径和 BASE（任务提交范围的起始提交）。每个任务都要读简报，包括准备阶段已记得的任务：你记得的是摘要，简报才有准确的值、签名和测试用例。
 - 将该任务的待办事项标记为 in_progress。
 
 每次工具调用都是一个会重新读取你全部上下文的轮次。记账要与工作一起进行——在提交的同一次调用中追加进度账本，绝不为追加进度账本单独发起调用。
@@ -126,7 +126,7 @@ digraph process {
 
 ### 4. 完成任务
 
-运行本技能的 `scripts/task-done PLAN_FILE N BASE -- <test command>`，使用简报为整个任务指定的测试命令。它会运行测试，将完整输出保存在工作区中，打印末尾内容，并且——只有测试通过时——才向进度账本追加完成行：
+运行本技能的 `scripts/task-done PLAN_FILE N BASE -- <test command>`，在当前工作树中使用绝对路径，测试命令采用简报为整个任务指定的命令。它运行测试，在工作区保存完整输出、打印末尾内容，且只有通过时才向进度账本追加完成行：
 
 `Task <N>: complete (commits <base7>..<head7>, tests: <command> → <result>)`
 
@@ -134,7 +134,7 @@ digraph process {
 
 ## 最终审查
 
-运行 `../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD`（MERGE_BASE = 分支开始时的提交，例如 `git merge-base main HEAD`），并依据它打印出的文件进行审查。
+运行 `../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD`，在当前工作树中使用绝对路径（MERGE_BASE = 分支起始提交，例如 `git merge-base main HEAD`），依据它打印的文件审查。
 
 **有子 Agent 工具时：**使用可用的最强模型分派审查者——整个分支的审查是一项判断任务——并使用 superpowers:requesting-code-review 的 [code-reviewer.md](../requesting-code-review/code-reviewer.md)，提供审查包路径、计划和规格说明路径、计划的审查重点章节原文（如果有；其中列出了计划的测试没有覆盖的输入类别和失败模式——审查者要有意识地逐项检查），以及指向进度账本中 `Ruling:` 行的位置，让它能够权衡你作出的决定。明确指定模型；省略模型会继承会话所用的模型，而它未必是最强的。这是整个执行过程唯一付费获得的全新上下文。不要跳过它，也不要用你自己阅读 diff 来替代它。
 

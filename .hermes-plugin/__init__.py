@@ -89,6 +89,8 @@ def register(ctx):
                 description = _frontmatter_value(f.read(), "description")
             ctx.register_skill(name, Path(skill_md), description=description)
 
+    # delegate_task children use platform="subagent" and an empty history;
+    # their first turn must not receive the controller bootstrap.
     def pre_llm_call(
         session_id=None,
         user_message=None,
@@ -98,7 +100,7 @@ def register(ctx):
         platform=None,
         **kwargs,
     ):
-        if is_first_turn:
+        if is_first_turn and platform != "subagent":
             return {"context": bootstrap}
         return None
 

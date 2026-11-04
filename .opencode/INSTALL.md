@@ -91,11 +91,11 @@ V2 的 `plugins` 键使用相同格式）：
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.0.1-zh.1"]
+  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.0.2-zh.1"]
 }
 ```
 
-上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.0.1-zh.1` 或更高版本；`v6.3.0-zh.1` 及更早的版本只能在 V1 上加载。
+上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.0.2-zh.1` 或更高版本；`v6.3.0-zh.1` 及更早的版本只能在 V1 上加载。
 
 <a id="troubleshooting"></a>
 
@@ -161,7 +161,7 @@ OpenCode 不会展开 `~`；`~/...` 条目会被视为包名，而不是本地�
 
 - “创建待办事项” / “在待办列表中标记为已完成” → `todowrite`
 - `Subagent (general-purpose):` 模板 → 使用 `subagent_type: "general"` 的 `task` 工具（探索代码库时使用 `"explore"`）
-- “调用技能” → OpenCode 的原生 `skill` 工具
+- “调用技能” → OpenCode 的原生 `skill` 工具，使用不带命名空间的技能名称（`superpowers:brainstorming` → `name: "brainstorming"`）
 - “读取文件” → `read`
 - “创建文件” / “编辑文件” / “删除文件” → `apply_patch`
 - “运行 shell 命令” → `bash`
@@ -172,7 +172,7 @@ OpenCode 不会展开 `~`；`~/...` 条目会被视为包名，而不是本地�
 
 - “创建待办事项” → V2 没有待办工具；改用 markdown 文件跟踪计划
 - `Subagent (general-purpose):` 模板 → 使用 `agent: "general"` 的 `subagent` 工具（或使用 `"explore"`）；传入 `sessionID` 以继续之前的子 Agent
-- “调用技能” → OpenCode 的原生 `skill` 工具
+- “调用技能” → OpenCode 的原生 `skill` 工具，使用不带命名空间的技能 ID（`superpowers:brainstorming` → `id: "brainstorming"`）
 - “读取文件” → `read`
 - “创建、编辑或删除文件” → 可用时，使用带有 `patchText` 的 `patch`；否则，使用 `write` 创建或覆盖文件，使用 `edit` 进行定点修改，并使用 `shell` 删除文件
 - “运行 shell 命令” → `shell`（`command`、`workdir`、`timeout`、`background`）

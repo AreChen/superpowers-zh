@@ -1,5 +1,26 @@
 # Superpowers Release Notes
 
+## v7.0.2-zh.1（2026-11-04）
+
+### 上游版本对齐
+
+- **对齐官方版本：** [`obra/superpowers v7.0.2`](https://github.com/obra/superpowers/releases/tag/v7.0.2)。
+- **上游基线提交：** [`22f0b463e7a5e579904dd6211a520321035526f7`](https://github.com/obra/superpowers/commit/22f0b463e7a5e579904dd6211a520321035526f7)。
+- **中文发行序号：** `zh.1`，表示这是上游 `v7.0.2` 基线上的第 1 个中文发行版。
+
+### 同步内容
+
+- 按上游变更逐项对应翻译，保留技能标识、命令、接口、状态值及中文分叉现有适配。
+- `brainstorming` 只询问会改变构建结果、且请求与项目尚未回答的问题；先了解原因，再为可列举的选择提供具体选项、权衡和推荐。流程事项由 Agent 自行决定并说明；没有未决事项且只有一种合理做法时，首条消息即可给出简短设计供批准。
+- OpenCode V1/V2 引导明确要求去掉技能名称的 `superpowers:` 前缀；去重检查按实际引导的开头匹配，普通提示中提及 `EXTREMELY_IMPORTANT` 不再禁用引导。V2 的 `context`、`compaction`、`generate` 请求均注入相同引导，保持缓存前缀一致。
+- Windows Copilot 钩子增加 PowerShell 调用形式；SessionStart 引导不再启动子进程；Unix 未安装 bash 时，钩子调度器尝试 zsh，否则安静退出。
+- SDD 和内联执行辅助脚本使用当前工作目录所属的 Git 工作树，统一检查仓库和首个提交；`sdd-workspace`、`task-brief`、`review-package` 支持 `-C DIR`。技能与审查模板明确要求在执行中的工作树内，按脚本绝对路径调用。
+- `task-brief` 支持 `A1`、`6b`、`2.1` 等任务 ID，并按完整 ID 匹配；未闭合代码围栏可能吞入后续任务时拒绝生成简报。计划中的任务标题仍须使用英文 `Task`，其他内容可以使用中文。
+- Windows 辅助脚本输出原生工具可读取的 `C:/...` 路径；可视化服务器修复相对 `--project-dir` 路径；Codex 同步脚本支持关联工作树，并补充现有打包脚本的关联工作树回归。
+- Pi 每次模型请求都保留引导，并遵循包清单的技能过滤；Hermes 的 `delegate_task` 子 Agent 不再收到控制器引导；Muse 使用 bash 运行 SessionStart，兼容 Debian/Ubuntu。
+- 将系统化调试技能的创建日志和四份压力场景迁至 `tests/systematic-debugging/pressure-scenarios/`，保留已有中文内容，避免安装后被当成任务指令读取。
+- 同步上游回归用例；全部 12 项发行版本字段和 OpenCode 固定版本安装示例更新至 `7.0.2-zh.1`，README 记录官方版本、完整基线提交与对齐日期。
+
 ## v7.0.1-zh.1（2026-10-27）
 
 ### 上游版本对齐

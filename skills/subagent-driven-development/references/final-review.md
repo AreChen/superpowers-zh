@@ -2,9 +2,9 @@
 
 这是 superpowers:subagent-driven-development 的一部分。计划中的所有任务均已完成。
 
-最终的整分支审查也要有一个审查包：运行 `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD`（MERGE_BASE = 该分支起始于的提交，例如 `git merge-base main HEAD`），并在派发最终审查时包含输出的路径，这样最终审查者只需读取一个文件，而不必使用 git 命令重新推导分支差异。使用最强的可用模型进行派发（参见 SKILL.md 中的模型选择），并使用 superpowers:requesting-code-review 的 [code-reviewer.md](../../requesting-code-review/code-reviewer.md)。让它查看账本中的 deferred-minor 行和 parked 行，以便对哪些项目必须在合并前修复进行分诊。
+最终的整分支审查也要有一个审查包：运行 `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD`，在当前工作树中使用绝对路径（MERGE_BASE = 该分支起始于的提交，例如 `git merge-base main HEAD`），并在派发最终审查时包含输出的路径，这样最终审查者只需读取一个文件，而不必使用 git 命令重新推导分支差异。使用最强的可用模型进行派发（参见 SKILL.md 中的模型选择），并使用 superpowers:requesting-code-review 的 [code-reviewer.md](../../requesting-code-review/code-reviewer.md)。让它查看账本中的 deferred-minor 行和 parked 行，以便对哪些项目必须在合并前修复进行分诊。
 
-如果最终的整分支审查返回发现项，请派发一个且仅一个修复子 Agent，并向其提供完整的发现项列表——不要为每个发现项分别派一个修复者。按发现项分别安排的修复者都要重建上下文并重新运行套件；在一次真实会话中，最终审查的修复波次成本超过了其所有任务的总和。然后，对该修复波次恰好进行一次限定范围的复审（针对修复范围运行 `bash scripts/review-package PLAN_FILE FIX_BASE HEAD`，[re-review-prompt.md](../re-review-prompt.md)）。按照修复循环中的熔断器方式（references/fix-loop.md）裁决任何残留发现项：附裁定搁置，或裁决承重性发现项并记录你的决定。这里只能因会让执行中的计划停止的那四类情况（见 SKILL.md 开头）停止。不存在第二个修复波次——当 finishing-a-development-branch 呈现选项时，残留的承重性发现项会提交给你的人类伙伴。
+如果最终的整分支审查返回发现项，请派发一个且仅一个修复子 Agent，并向其提供完整的发现项列表——不要为每个发现项分别派一个修复者。按发现项分别安排的修复者都要重建上下文并重新运行套件；在一次真实会话中，最终审查的修复波次成本超过了其所有任务的总和。然后，对该修复波次恰好进行一次限定范围的复审（针对修复范围运行 `bash scripts/review-package PLAN_FILE FIX_BASE HEAD`，在当前工作树中使用绝对路径，[re-review-prompt.md](../re-review-prompt.md)）。按照修复循环中的熔断器方式（references/fix-loop.md）裁决任何残留发现项：附裁定搁置，或裁决承重性发现项并记录你的决定。这里只能因会让执行中的计划停止的那四类情况（见 SKILL.md 开头）停止。不存在第二个修复波次——当 finishing-a-development-branch 呈现选项时，残留的承重性发现项会提交给你的人类伙伴。
 
 ### 收尾
 

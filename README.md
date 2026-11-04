@@ -6,12 +6,12 @@ Superpowers 是一套面向编程 Agent 的完整软件开发方法论。它由�
 
 ## 版本对齐
 
-- **当前中文发行版：** `v7.0.1-zh.1`
-- **对齐的上游正式版：** [`obra/superpowers v7.0.1`](https://github.com/obra/superpowers/releases/tag/v7.0.1)
-- **上游基线提交：** [`2ce8aa15`](https://github.com/obra/superpowers/commit/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b)
-- **对齐日期：** 2026-10-27
+- **当前中文发行版：** `v7.0.2-zh.1`
+- **对齐的上游正式版：** [`obra/superpowers v7.0.2`](https://github.com/obra/superpowers/releases/tag/v7.0.2)
+- **上游基线提交：** [`22f0b463`](https://github.com/obra/superpowers/commit/22f0b463e7a5e579904dd6211a520321035526f7)
+- **对齐日期：** 2026-11-04
 
-版本号中的 `zh.1` 表示：功能基线与上游 `v7.0.1` 对齐，这是该基线上的第 1 个中文发行版。后续同步新的上游版本时，会先更新前三段版本号，再从 `zh.1` 重新开始计数。
+版本号中的 `zh.1` 表示：功能基线与上游 `v7.0.2` 对齐，这是该基线上的第 1 个中文发行版。后续同步新的上游版本时，会先更新前三段版本号，再从 `zh.1` 重新开始计数。
 
 ## 目录
 

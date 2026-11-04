@@ -106,11 +106,11 @@ OpenCode 使用基于 Git 的包声明安装 Superpowers。某些 OpenCode 和 B
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.0.1-zh.1"]
+  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.0.2-zh.1"]
 }
 ```
 
-上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.0.1-zh.1`
+上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.0.2-zh.1`
 或更高版本；`v6.3.0-zh.1` 及之前版本只能在 V1 上加载。
 
 ## 工作原理
@@ -122,7 +122,7 @@ OpenCode 使用基于 Git 的包声明安装 Superpowers。某些 OpenCode 和 B
    - **V2：** 通过 `setup()` 调用 `ctx.skill.transform()`（V2 原生 API，上游已确认在运行时生效）。
 2. **注入引导上下文**，使用对应版本的工具映射：V1 会话使用下方 V1 工具名，V2 会话使用 V2 工具名。
    - **V1：** 通过 `experimental.chat.messages.transform` 钩子。
-   - **V2：** 通过对应的 `ctx.session.hook("context")`（上游已确认在运行时生效）。
+   - **V2：** 通过 `ctx.session.hook()` 注册 `context`、`compaction` 和 `generate`（上游已确认在运行时生效）。三个钩子全部注册，可让压缩请求与普通轮次使用相同的缓存提示词前缀。
 
 控制器会话在临时模型上下文中接收 using-superpowers 引导。受委派的子会话
 仍可访问原生技能，但不接收控制器引导。没有父会话的手动分叉保留控制器行为。
@@ -142,7 +142,7 @@ V2 原生上下文压缩保留早期用户消息时（默认的 `compaction.keep
 
 - “创建待办事项” / “标记待办完成” → `todowrite`
 - `Subagent (general-purpose):` 模板 → 使用 `subagent_type: "general"` 的 `task` 工具（探索代码库时使用 `"explore"`）
-- “调用技能” → OpenCode 原生 `skill` 工具
+- “调用技能” → OpenCode 原生 `skill` 工具，使用不带命名空间的技能名称（`superpowers:brainstorming` → `name: "brainstorming"`）
 - “读取文件” → `read`
 - “创建文件” / “编辑文件” / “删除文件” → `apply_patch`
 - “运行 Shell 命令” → `bash`
@@ -153,7 +153,7 @@ V2 原生上下文压缩保留早期用户消息时（默认的 `compaction.keep
 
 - “创建待办事项” → V2 没有待办工具；映射会要求模型改用 Markdown 文件（或运行平台的计划功能）跟踪计划
 - `Subagent (general-purpose):` 模板 → 使用 `agent: "general"` 的 `subagent` 工具（或使用 `"explore"`）；传入 `sessionID` 继续已有子 Agent
-- “调用技能” → OpenCode 原生 `skill` 工具
+- “调用技能” → OpenCode 原生 `skill` 工具，使用不带命名空间的技能 ID（`superpowers:brainstorming` → `id: "brainstorming"`）
 - “读取文件” → `read`
 - “创建、编辑或删除文件” → 可用时使用带 `patchText` 的 `patch`；否则用 `write` 创建或覆盖文件、用 `edit` 定向修改、用 `shell` 删除
 - “运行 Shell 命令” → `shell`（`command`、`workdir`、`timeout`、`background`）
@@ -227,7 +227,7 @@ OpenCode 不会展开 `~`；`~/...` 会被当作包名，而不是本地目录�
 ### 引导没有出现
 
 - **V1：** 确认 OpenCode 版本支持 `experimental.chat.messages.transform` 钩子；修改配置后重启 OpenCode。
-- **V2：** 插件使用 `ctx.session.hook("context")` 注入引导。通过 `opencode api get /api/plugin` 确认插件已加载；修改配置后运行 `opencode service restart`。也可能提供 `opencode2` 命令别名。
+- **V2：** 插件通过 `ctx.session.hook()` 在 `context`、`compaction` 和 `generate` 中注入引导。通过 `opencode api get /api/plugin` 确认插件已加载；修改配置后运行 `opencode service restart`。也可能提供 `opencode2` 命令别名。
 
 ## 获取帮助
 
