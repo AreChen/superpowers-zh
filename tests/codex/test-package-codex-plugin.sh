@@ -204,7 +204,10 @@ write_metadata_fixture "$metadata_source"
 source_manifest="$(python_path "$REPO_ROOT/.codex-plugin/plugin.json")"
 source_hooks="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("hooks"))' "$source_manifest")"
 assert_equals "$source_hooks" "{}" "source Codex manifest suppresses local hook auto-discovery"
-source_manifest_checksum="$(shasum -a 256 "$REPO_ROOT/.codex-plugin/plugin.json" | awk '{print $1}')"
+manifest_checksum() {
+  python3 -c 'import hashlib, sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())' < "$REPO_ROOT/.codex-plugin/plugin.json"
+}
+source_manifest_checksum="$(manifest_checksum)"
 
 if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source" --output "$archive" 2>&1)"; then
   pass "package script exits successfully"
@@ -280,17 +283,18 @@ restrictive_archive="$TEST_ROOT/superpowers-restrictive.zip"
   umask 077
   "$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source" --output "$restrictive_archive" >/dev/null
 )
-restrictive_manifest_mode="$(python3 - "$restrictive_archive" <<'PY'
+restrictive_modes="$(python3 - "$restrictive_archive" <<'PY'
 import stat
 import sys
 import zipfile
 
 with zipfile.ZipFile(sys.argv[1]) as archive:
     manifest = archive.getinfo(".codex-plugin/plugin.json")
-    print(oct(stat.S_IMODE(manifest.external_attr >> 16)))
+    task = archive.getinfo("skills/subagent-driven-development/scripts/task-brief")
+    print(*(oct(stat.S_IMODE(item.external_attr >> 16)) for item in (manifest, task)))
 PY
 )"
-assert_equals "$restrictive_manifest_mode" "0o644" "manifest preserves its mode under a restrictive umask"
+assert_equals "$restrictive_modes" "0o644 0o755" "zip preserves manifest and script modes under a restrictive umask"
 
 if tar_output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source" --format tar.gz --output "$tar_archive" 2>&1)"; then
   pass "package script writes explicit tar.gz archive"
@@ -388,7 +392,7 @@ else
 fi
 assert_contains "$dirty_output" "Working tree has uncommitted changes:" "dirty worktree reports changed files"
 
-assert_equals "$(shasum -a 256 "$REPO_ROOT/.codex-plugin/plugin.json" | awk '{print $1}')" \
+assert_equals "$(manifest_checksum)" \
   "$source_manifest_checksum" "packaging leaves the repository manifest unchanged"
 
 if [[ "$FAILURES" -eq 0 ]]; then

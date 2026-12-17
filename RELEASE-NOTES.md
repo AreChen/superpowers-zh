@@ -20,6 +20,7 @@
 ### Codex、OpenCode 与其他平台
 
 - Codex 说明补充手动工作树与 App 界面的差异，以及子 Agent 覆盖模型和推理强度时的上下文要求。上传包移除 hooks 声明，仓库安装保留原配置。
+- 中文版额外修复 Windows 下使用 Python 生成 Codex ZIP 包时的文件权限，保留脚本可执行位。
 - OpenCode V1 缺少 `apply_patch` 时可使用 `write`、`edit` 和 `bash`。V2 支持启用 `experimental.todo` 后使用 `todowrite`。
 - SessionStart 调度器移除可能在 macOS 上卡住的 heredoc，支持只有 `sh` 的系统。Pi 在两次上下文压缩之间保持引导时间戳稳定。同步 Claude Code、Kimi、Hermes、Gemini 和 Muse 的工具说明。
 

@@ -333,16 +333,24 @@ case "$FORMAT" in
       )
     else
       rm -f "$OUTPUT"
+      # Windows stat() loses Git's executable bits and reports regular files as 0666.
+      git -C "$REPO_ROOT" ls-tree -rz "$REF" >"$WORK_DIR/git-modes"
       "$ZIP_TOOL" - \
         "$(native_python_path "$STAGE")" \
         "$(native_python_path "$ARCHIVE_LIST")" \
-        "$(native_python_path "$OUTPUT")" <<'PY'
+        "$(native_python_path "$OUTPUT")" \
+        "$(native_python_path "$WORK_DIR/git-modes")" <<'PY'
 import os
 import stat
 import sys
 import zipfile
 
-stage, archive_list, output = sys.argv[1:]
+stage, archive_list, output, git_modes = sys.argv[1:]
+with open(git_modes, "rb") as entries:
+    executables = {
+        entry.split(b"\t", 1)[1].decode("utf-8")
+        for entry in entries.read().split(b"\0") if entry.startswith(b"100755 ")
+    }
 with open(archive_list, encoding="utf-8") as paths_file:
     paths = [line.rstrip("\n") for line in paths_file if line.rstrip("\n")]
 
@@ -361,7 +369,8 @@ with zipfile.ZipFile(
             info = zipfile.ZipInfo(relative_path)
             info.date_time = (1980, 1, 1, 0, 0, 0)
             info.create_system = 3
-            info.external_attr = os.stat(source_path).st_mode << 16
+            mode = 0o755 if relative_path in executables else 0o644
+            info.external_attr = (stat.S_IFREG | mode) << 16
             with open(source_path, "rb") as source_file:
                 archive.writestr(
                     info,
