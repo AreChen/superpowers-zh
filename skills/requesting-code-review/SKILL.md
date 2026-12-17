@@ -12,7 +12,6 @@ description: 在完成任务、实现重大功能或合并前使用，以验证�
 ## 何时请求审查
 
 **强制：**
-- 子 Agent 驱动开发中的每项任务完成后
 - 完成重大功能后
 - 合并到 main 前
 
@@ -20,6 +19,8 @@ description: 在完成任务、实现重大功能或合并前使用，以验证�
 - 遇到阻碍时（获得全新视角）
 - 重构前（基线检查）
 - 修复复杂 bug 后
+
+**正在执行计划？** superpowers:subagent-driven-development 有专门的任务审查者逐项审查。它与 superpowers:executing-plans 最后都用 [code-reviewer.md](code-reviewer.md) 对整个分支审查一次。遵循相应的审查步骤，不要在每项任务之后自行追加审查。
 
 ## 如何请求
 
@@ -34,43 +35,16 @@ HEAD_SHA=$(git rev-parse HEAD)
 派遣一个 `general-purpose` 子 Agent，并填写 [code-reviewer.md](code-reviewer.md) 中的模板
 
 **占位符：**
-- `{DESCRIPTION}` - 你所构建内容的简要摘要
-- `{PLAN_OR_REQUIREMENTS}` - 它应该做什么
-- `{BASE_SHA}` - 起始提交
-- `{HEAD_SHA}` - 结束提交
+- `[DESCRIPTION]` - 你所构建内容的简要摘要
+- `[PLAN_OR_REQUIREMENTS]` - 它应该做什么
+- `[BASE_SHA]` - 起始提交
+- `[HEAD_SHA]` - 结束提交
 
 **3. 根据反馈采取行动：**
 - 立即修复“严重”问题
 - 继续之前修复“重要”问题
 - 记录“次要”问题，留待以后处理
 - 如果审查者有误，则提出异议（并说明理由）
-
-## 示例
-
-```
-[刚刚完成任务 2：添加验证函数]
-
-你：继续之前，让我请求代码审查。
-
-BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | cut -d' ' -f1)
-HEAD_SHA=$(git rev-parse HEAD)
-
-[派遣代码审查子 Agent]
-  DESCRIPTION: 添加了 verifyIndex() 和 repairIndex()，涵盖 4 种问题类型
-  PLAN_OR_REQUIREMENTS: docs/superpowers/plans/deployment-plan.md 中的任务 2
-  BASE_SHA: a7981ec
-  HEAD_SHA: 3df7661
-
-[子 Agent 返回]：
-  优点：架构清晰，测试真实有效
-  问题：
-    重要：缺少进度指示器
-    次要：报告间隔使用了魔法数字（100）
-  评估：可以继续
-
-你：[修复进度指示器]
-[继续执行任务 3]
-```
 
 ## 常见合理化借口
 

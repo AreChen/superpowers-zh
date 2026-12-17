@@ -51,7 +51,7 @@ description: 当你已有多步骤任务的规格说明或需求时，在接触�
 ```markdown
 # [功能名称] 实施计划
 
-> **面向 Agent 型工作者：** 必需的子技能：使用 superpowers:subagent-driven-development（推荐）或 superpowers:executing-plans 来逐项任务实施此计划。步骤使用复选框（`- [ ]`）语法进行跟踪。
+> **面向 Agent 型工作者：** 必需的子技能：使用 superpowers:subagent-driven-development或 superpowers:executing-plans 来逐项任务实施此计划。步骤使用复选框（`- [ ]`）语法进行跟踪。
 
 **目标：** [用一句话描述要构建的内容]
 
@@ -88,7 +88,7 @@ description: 当你已有多步骤任务的规格说明或需求时，在接触�
 
 **文件：**
 - 创建：`exact/path/to/file.py`
-- 修改：`exact/path/to/existing.py:123-145`
+- 修改：`exact/path/to/existing.py`
 - 测试：`tests/exact/path/to/test.py`
 
 **接口：**
@@ -124,7 +124,7 @@ def test_specific_behavior():
 
 ```bash
 git add tests/path/test.py src/path/file.py
-git commit -m "feat: add specific feature"
+git commit -m "add specific feature"
 ```
 ````
 

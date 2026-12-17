@@ -6,12 +6,12 @@ Superpowers 是一套面向编程 Agent 的完整软件开发方法论。它由�
 
 ## 版本对齐
 
-- **当前中文发行版：** `v7.0.2-zh.1`
-- **对齐的上游正式版：** [`obra/superpowers v7.0.2`](https://github.com/obra/superpowers/releases/tag/v7.0.2)
-- **上游基线提交：** [`22f0b463`](https://github.com/obra/superpowers/commit/22f0b463e7a5e579904dd6211a520321035526f7)
-- **对齐日期：** 2026-11-04
+- **当前中文发行版：** `v7.1.0-zh.1`
+- **对齐的上游正式版：** [`obra/superpowers v7.1.0`](https://github.com/obra/superpowers/releases/tag/v7.1.0)
+- **上游基线提交：** [`522986da`](https://github.com/obra/superpowers/commit/522986dabe61efd8bee711a6ffe30df679cf6195)
+- **对齐日期：** 2026-12-17
 
-版本号中的 `zh.1` 表示：功能基线与上游 `v7.0.2` 对齐，这是该基线上的第 1 个中文发行版。后续同步新的上游版本时，会先更新前三段版本号，再从 `zh.1` 重新开始计数。
+版本号中的 `zh.1` 表示：功能基线与上游 `v7.1.0` 对齐，这是该基线上的第 1 个中文发行版。后续同步新的上游版本时，会先更新前三段版本号，再从 `zh.1` 重新开始计数。
 
 ## 目录
 
@@ -283,7 +283,7 @@ pi install git:github.com/AreChen/superpowers-zh
 pi -e /path/to/superpowers-zh
 ```
 
-Pi 软件包会加载 Superpowers 技能，并通过一个小型扩展在会话启动和上下文压缩后注入 `using-superpowers` 引导。Pi 原生支持技能，因此不需要兼容性的 `Skill` 工具。子 Agent 和任务列表工具仍可作为可选的 Pi 配套软件包使用。
+Pi 软件包会加载 Superpowers 技能，并通过一个小型扩展在每次模型请求中（包括上下文压缩后）注入 `using-superpowers` 引导。Pi 原生支持技能，因此不需要兼容性的 `Skill` 工具。子 Agent 和任务列表工具仍可作为可选的 Pi 配套软件包使用。
 
 ### Qwen Code
 
@@ -340,19 +340,19 @@ muse plugins update superpowers
 
 ## 基本工作流
 
-1. **brainstorming** —— 在构建任何内容前触发。通过提问了解你真正想要什么以及原因，再复述理解供你纠正。小改动在对话中达成一致；项目则形成可供实现者据此编写计划的设计文档。
+1. **brainstorming** —— 在构建任何内容前触发。通过提问了解你真正想要什么以及原因，再复述理解供你纠正。能完整展示的改动可在对话中直接确认，其他小改动写简短设计文档；项目则形成可供实现者据此编写计划的设计文档。
 
-2. **using-git-worktrees** —— 设计获批后触发。在新分支上创建隔离工作区，完成项目初始化，并验证测试基线干净。
+2. **writing-plans** —— 设计获批后触发。把工作拆分为小任务，每项都包含准确的文件路径和验证步骤。
 
-3. **writing-plans** —— 获得批准的设计后触发。把工作拆分为小型任务，每项任务通常需要 2–5 分钟，并包含准确的文件路径、完整代码和验证步骤。
+3. **using-git-worktrees** —— 计划获批、开始执行时触发。在新分支上创建隔离工作区，完成项目初始化并验证测试基线。
 
 4. **subagent-driven-development** 或 **executing-plans** —— 计划完成后触发。子 Agent 驱动模式为每项任务派遣新的子 Agent，并在继续下一项任务前审查。原生（内联）模式由当前会话完成所有任务，最后对整个分支进行一次审查；成本更低、速度更快，但任务之间没有独立审查。
 
 5. **test-driven-development** —— 实施期间触发。强制执行“红灯—绿灯—重构”：先写失败测试并确认失败，再编写最小实现并确认通过，然后提交。测试之前编写的生产代码需要删除并重新按 TDD 实现。
 
-6. **requesting-code-review** —— 在任务之间触发。根据计划审查实现，按严重程度报告问题；严重问题会阻止继续推进。
+6. **requesting-code-review** —— 在审查整个分支、到达里程碑或合并前触发。根据计划审查实现，按严重程度报告问题；严重问题会阻止继续推进。
 
-7. **finishing-a-development-branch** —— 全部任务完成后触发。验证测试并提供合并、创建 PR、保留或丢弃分支等选项，最后清理 worktree。
+7. **finishing-a-development-branch** —— 全部任务完成后触发。验证测试并提供合并、创建 PR、保留分支等选项，按选择清理工作树。
 
 **Agent 会在执行任何任务前检查是否存在相关技能。** 这些是必须遵循的工作流，而不是可选建议。
 
@@ -376,7 +376,7 @@ Superpowers 由 [Jesse Vincent](https://blog.fsck.com) 和 [Prime Radiant](https
 
 **测试**
 
-- **test-driven-development** —— 红灯—绿灯—重构循环，包含测试反模式参考。
+- **test-driven-development** —— 红灯—绿灯—重构循环，包含 `writing-good-tests.md` 参考。
 
 **调试**
 
@@ -394,7 +394,7 @@ Superpowers 由 [Jesse Vincent](https://blog.fsck.com) 和 [Prime Radiant](https
 - **receiving-code-review** —— 理解并处理审查反馈。
 - **using-git-worktrees** —— 使用隔离分支并行开发。
 - **finishing-a-development-branch** —— 合并或创建 PR 的决策流程。
-- **subagent-driven-development** —— 通过规格符合性和代码质量两阶段审查快速迭代。
+- **subagent-driven-development** —— 每项任务在一轮审查中同时检查规格符合性与代码质量，快速迭代。
 
 **元技能**
 
@@ -420,7 +420,7 @@ Superpowers 由 [Jesse Vincent](https://blog.fsck.com) 和 [Prime Radiant](https
 4. 创建或修改技能时，遵循 `writing-skills` 技能完成编写和测试。
 5. 向 `main` 提交 PR，并完整填写 PR 模板中的每一部分，包括由人类用自己的话撰写的摘要。
 
-技能行为测试使用 [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/) 中的 drill 评测框架，将其克隆到 `evals/` 后可按 `evals/README.md` 配置。插件基础设施测试位于 `tests/`，通过对应的 `run-*.sh` 或 `npm test` 运行。
+技能行为测试使用 [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/) 中的 Quorum 评测框架，将其克隆到 `evals/` 后可按 `evals/README.md` 配置。插件基础设施测试位于 `tests/`，通过对应的 `run-*.sh` 或 `npm test` 运行。
 
 完整指南见 [`skills/writing-skills/SKILL.md`](skills/writing-skills/SKILL.md)。
 

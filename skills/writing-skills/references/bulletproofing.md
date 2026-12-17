@@ -44,7 +44,7 @@
 
 ### 构建反合理化表格
 
-记录基线测试中发现的合理化借口（见下方的“测试”部分）。Agent 提出的每一个借口都要放进表格中：
+记录基线测试中发现的合理化借口（见[testing-skills-with-subagents.md](testing-skills-with-subagents.md)）。Agent 提出的每一个借口都要放进表格中：
 
 ```markdown
 | 借口 | 事实 |

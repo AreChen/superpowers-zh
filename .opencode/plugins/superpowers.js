@@ -69,34 +69,35 @@ const extractAndStripFrontmatter = (content) => {
 };
 
 // Tool mapping injected into the bootstrap, differentiated by host flavor.
-// V1 (OpenCode 1.18.x) and V2 (OpenCode 2.0.4/2.0.7) expose different built-in
+// V1 (OpenCode 1.18.x/1.19.x) and V2 (OpenCode 2.0.4 and later) expose different built-in
 // tools, so each flavor's injection path picks its own constant below.
 // Exported for tests (tests/opencode/test-bootstrap-caching.mjs).
 
-// V1 built-ins: todowrite, task (subagent_type), skill, read, apply_patch,
-// bash, grep, glob, webfetch.
+// V1 built-ins: todowrite, task (subagent_type), skill, read, write, edit
+// (or apply_patch when available), bash, grep, glob, webfetch.
 export const V1_MAPPING = `**OpenCode 工具映射：**
 当技能要求执行操作时，请替换为对应的 OpenCode 工具：
 - 创建或更新待办事项 → \`todowrite\`
 - \`Subagent (general-purpose):\` → \`task\`，并设置 \`subagent_type: "general"\`
 - 调用技能 → OpenCode 原生 \`skill\` 工具。技能 ID 使用不带命名空间的名称，因此要去掉技能互相引用时的 \`superpowers:\` 前缀（\`superpowers:brainstorming\` → \`skill\`，参数为 \`name: "brainstorming"\`）
 - 读取文件 → \`read\`
-- 创建、编辑或删除文件 → \`apply_patch\`
+- 创建、编辑或删除文件 → 可用时使用 \`apply_patch\`，否则用 \`write\` 创建或覆盖文件、用 \`edit\` 定向修改、用 \`bash\` 删除
 - 运行 Shell 命令 → \`bash\`
 - 搜索文件 → \`grep\`, \`glob\`
 - 获取 URL → \`webfetch\`
 
 使用 OpenCode 原生 \`skill\` 工具列出并加载技能。`;
 
-// V2 built-ins: no todo tool at all; task → subagent (agent name in 'agent',
-// continuation via sessionID); apply_patch → patch (patchText, same patch
-// format); bash → shell. read, write, edit, grep, glob, webfetch, websearch,
-// and skill all exist under those names (verified against the 2.0.4 and 2.0.7
-// host contracts).
+// V2 built-ins: 2.0.7 has no todo tool, and 2.3.2 has todowrite behind
+// experimental.todo; task → subagent (agent name in 'agent', continuation via
+// sessionID, background parameter present in 2.0.7 and absent in 2.3.2);
+// apply_patch → patch (patchText, same patch format);
+// bash → shell. read, write, edit, grep, glob, webfetch, websearch, and skill
+// all exist under those names (checked against the 2.0.7 and 2.3.2 host contracts).
 export const V2_MAPPING = `**OpenCode 工具映射：**
 当技能要求执行操作时，请替换为对应的 OpenCode 工具：
-- 创建或更新待办事项 → OpenCode V2 没有待办工具；改用 Markdown 文件（或运行平台的计划功能）跟踪计划
-- \`Subagent (general-purpose):\` → \`subagent\`，并设置 \`agent: "general"\`（提供 \`description\` 和 \`prompt\`，可选 \`background\`；传入 \`sessionID\` 可继续已有子 Agent）
+- 创建或更新待办事项 → 可用时使用 \`todowrite\`（\`experimental.todo\`），否则用 Markdown 文件（或运行平台的计划功能）跟踪计划
+- \`Subagent (general-purpose):\` → \`subagent\`，并设置 \`agent: "general"\`（提供 \`description\` 和 \`prompt\`；传入 \`sessionID\` 可继续已有子 Agent）
 - 调用技能 → OpenCode 原生 \`skill\` 工具。技能 ID 使用不带命名空间的名称，因此要去掉技能互相引用时的 \`superpowers:\` 前缀（\`superpowers:brainstorming\` → \`skill\`，参数为 \`id: "brainstorming"\`）
 - 读取文件 → \`read\`
 - 创建、编辑或删除文件 → 可用时使用带 \`patchText\` 的 \`patch\`；否则用 \`write\` 创建或覆盖文件、用 \`edit\` 定向修改、用 \`shell\` 删除

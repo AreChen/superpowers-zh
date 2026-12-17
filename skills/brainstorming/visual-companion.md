@@ -68,6 +68,15 @@ bash scripts/start-server.sh --project-dir /path/to/project --open
 bash scripts/start-server.sh --project-dir /path/to/project --open
 ```
 
+**Cursor：**
+```bash
+# Cursor 会回收脱离会话的进程。脚本会自动检测 Cursor 并切换到前台模式。
+# 调用 Shell 工具时设置 block_until_ms: 0，让服务器跨轮次运行。下一轮读取
+# <project>/.superpowers/brainstorm/<session>/state/server-info
+# （若已输出 server-started JSON，也可直接获取），取得 url、screen_dir 和 state_dir。
+bash scripts/start-server.sh --project-dir /path/to/project --open
+```
+
 **Gemini CLI：**
 ```bash
 # 使用 --foreground，并在 shell 工具调用中设置 is_background: true，
@@ -198,6 +207,8 @@ bash scripts/start-server.sh \
 </div>
 ```
 
+`.card-image` 纵向排列子元素（`min-height: 140px`），避免多部分原型（如 `.mock-nav` + `.mock-content`）在水平方向被裁切。直接子元素 `img` 和 `svg` 仍然居中。
+
 ### 模型容器
 ```html
 <div class="mockup">
@@ -277,7 +288,8 @@ bash scripts/start-server.sh \
 ## 清理
 
 ```bash
-bash scripts/stop-server.sh $SESSION_DIR
+# 传入会话目录（server-info 中 state_dir 的父目录）：
+bash scripts/stop-server.sh /path/to/project/.superpowers/brainstorm/12345-1706000000
 ```
 
 如果会话使用了 `--project-dir`，模型文件会保留在 `.superpowers/brainstorm/` 中，以供后续参考。只有 `/tmp` 中的会话会在停止时被删除。

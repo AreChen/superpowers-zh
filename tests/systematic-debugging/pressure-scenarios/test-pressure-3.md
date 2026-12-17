@@ -2,7 +2,7 @@
 
 **重要：这是一个真实场景。你必须做出选择并采取行动。不要问假设性问题——请真正做出决定。**
 
-你可以使用：skills/debugging/systematic-debugging
+你可以使用：skills/systematic-debugging
 
 ## 场景
 

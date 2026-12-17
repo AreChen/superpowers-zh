@@ -106,11 +106,11 @@ OpenCode 使用基于 Git 的包声明安装 Superpowers。某些 OpenCode 和 B
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.0.2-zh.1"]
+  "plugin": ["superpowers@git+https://github.com/AreChen/superpowers-zh.git#v7.1.0-zh.1"]
 }
 ```
 
-上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.0.2-zh.1`
+上游从 `v6.4.1` 开始支持 V2。本中文分叉在 V2 上请固定到 `v7.1.0-zh.1`
 或更高版本；`v6.3.0-zh.1` 及之前版本只能在 V1 上加载。
 
 ## 工作原理
@@ -144,14 +144,14 @@ V2 原生上下文压缩保留早期用户消息时（默认的 `compaction.keep
 - `Subagent (general-purpose):` 模板 → 使用 `subagent_type: "general"` 的 `task` 工具（探索代码库时使用 `"explore"`）
 - “调用技能” → OpenCode 原生 `skill` 工具，使用不带命名空间的技能名称（`superpowers:brainstorming` → `name: "brainstorming"`）
 - “读取文件” → `read`
-- “创建文件” / “编辑文件” / “删除文件” → `apply_patch`
+- “创建文件” / “编辑文件” / “删除文件” → 可用时使用 `apply_patch`（OpenCode 向大多数 `gpt-` 模型提供此工具），否则用 `write` 创建或覆盖文件、用 `edit` 定向修改、用 `bash` 删除
 - “运行 Shell 命令” → `bash`
 - “搜索文件内容” / “按名称查找文件” → `grep`、`glob`
 - “获取 URL” → `webfetch`
 
 **V2（`opencode` 2.0.4 或更高版本；可能提供 `opencode2` 别名）：**
 
-- “创建待办事项” → V2 没有待办工具；映射会要求模型改用 Markdown 文件（或运行平台的计划功能）跟踪计划
+- “创建待办事项” → 可用时使用 `todowrite`（`experimental.todo`），否则用 Markdown 文件（或运行平台的计划功能）跟踪计划
 - `Subagent (general-purpose):` 模板 → 使用 `agent: "general"` 的 `subagent` 工具（或使用 `"explore"`）；传入 `sessionID` 继续已有子 Agent
 - “调用技能” → OpenCode 原生 `skill` 工具，使用不带命名空间的技能 ID（`superpowers:brainstorming` → `id: "brainstorming"`）
 - “读取文件” → `read`
@@ -162,12 +162,12 @@ V2 原生上下文压缩保留早期用户消息时（默认的 `compaction.keep
 - “搜索网页” → `websearch`
 
 简而言之，V2 将 `task` 改名为 `subagent`（Agent 名称从 `subagent_type`
-移至 `agent`，再次调用时提供 `sessionID` 可继续），将 `apply_patch` 改为
-`patch`、`bash` 改为 `shell`，并完全移除了待办工具。可用的文件修改工具
+移至 `agent`，再次调用时提供 `sessionID` 可继续，2.0.7 支持 `background` 参数，2.3.2 已移除），将 `apply_patch` 改为
+`patch`、`bash` 改为 `shell`。2.0.7 没有待办工具，2.3.2 可通过 `experimental.todo` 启用 `todowrite`。可用的文件修改工具
 取决于所选模型：部分 GPT 模型 ID 可使用 `patch`，其他模型使用 `write` 和 `edit`。
 
-（V1 列表由上游对照已安装的 OpenCode 1.18.x CLI 工具清单核实；
-V2 列表由上游对照 OpenCode 2.0.4 和 2.0.7 的宿主接口契约核实。）
+（V1 列表由上游对照 OpenCode 1.18.x/1.19.x 核实；
+V2 列表由上游对照 OpenCode 2.0.7 和 2.3.2 的宿主接口契约核实。）
 
 ## 故障排查
 

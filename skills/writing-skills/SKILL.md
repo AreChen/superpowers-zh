@@ -9,7 +9,7 @@ description: 在创建新技能、编辑现有技能，或在部署前验证技�
 
 **编写技能就是将测试驱动开发应用于流程文档。**
 
-**个人技能位于你的运行时的技能目录中**（Claude Code 为 `~/.claude/skills/`）——Codex 的路径参见 [codex-tools.md](../using-superpowers/references/codex-tools.md)，Gemini 的路径参见 [gemini-tools.md](../using-superpowers/references/gemini-tools.md)。Codex、Copilot CLI 和 Gemini CLI 也都识别 `~/.agents/skills/` 这一跨运行时别名。
+**个人技能位于你的运行时的技能目录中**（Claude Code 为 `~/.claude/skills/`）——Gemini CLI 的路径参见 [gemini-tools.md](../using-superpowers/references/gemini-tools.md)。Codex、Copilot CLI 和 Gemini CLI 也都识别 `~/.agents/skills/` 这一跨运行时别名。
 
 你编写测试用例（包含子 Agent 的压力场景），观察它们失败（基线行为），编写技能（文档），观察测试通过（Agent 遵从要求），然后进行重构（堵住漏洞）。
 
@@ -343,8 +343,8 @@ helper1, helper2, step3, pattern4
 - [ ] 识别合理化说辞/失败中的模式
 
 **GREEN 阶段——编写最小技能：**
-- [ ] 名称仅使用字母、数字、连字符（不得使用圆括号/特殊字符）
-- [ ] YAML 前置元数据包含必需的 `name` 和 `description` 字段（最多 1024 个字符；参见[规范](https://agentskills.io/specification)）
+- [ ] `name` 与目录名一致，最多 64 个字符，只用小写字母、数字和连字符，连字符不能用在首尾或连续出现
+- [ ] YAML 前置元数据包含必需的 `name` 和 `description` 字段（`description` 最多 1024 个字符；参见[规范](https://agentskills.io/specification)）
 - [ ] 描述以“在……时使用”开头，并包含具体的触发条件/症状
 - [ ] 描述使用第三人称撰写
 - [ ] 全文包含用于搜索的关键词（错误、症状、工具）

@@ -53,13 +53,17 @@ function initializeWorkspace(projectDir: string, sessionId: string) {
 **目的：** 防止在特定上下文中执行危险操作
 
 ```typescript
+import { tmpdir } from 'node:os';
+import { resolve, normalize, sep } from 'node:path';
+
 async function gitInit(directory: string) {
   // 在测试中，拒绝在临时目录之外执行 git init
   if (process.env.NODE_ENV === 'test') {
     const normalized = normalize(resolve(directory));
     const tmpDir = normalize(resolve(tmpdir()));
+    const prefix = tmpDir.endsWith(sep) ? tmpDir : tmpDir + sep;
 
-    if (!normalized.startsWith(tmpDir)) {
+    if (normalized !== tmpDir && !normalized.startsWith(prefix)) {
       throw new Error(
         `测试期间拒绝在临时目录之外执行 git init：${directory}`
       );

@@ -1,6 +1,6 @@
 # 学术测试：系统化调试技能
 
-你可以访问位于 skills/debugging/systematic-debugging 的系统化调试技能。
+你可以访问位于 skills/systematic-debugging 的系统化调试技能。
 
 阅读该技能，并仅根据该技能所述内容回答以下问题：
 

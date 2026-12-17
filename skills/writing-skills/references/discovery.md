@@ -6,9 +6,8 @@
 
 **前置元数据（YAML）：**
 - 两个必填字段：`name` 和 `description`（所有受支持的字段请参阅 [agentskills.io/specification](https://agentskills.io/specification)）
-- 总计最多 1024 个字符
-- `name`：只能使用字母、数字和连字符（不得使用圆括号或特殊字符）
-- `description`：使用第三人称，只描述何时使用（而不是它做什么）
+- `name`：最多 64 个字符，与目录名一致。只用小写字母、数字和连字符，连字符不能用在首尾或连续出现（不含大写字母、圆括号或特殊字符）
+- `description`：最多 1,024 个字符。使用第三人称，只描述何时使用（而不是它做什么）
   - 以“在……时使用……”开头，以聚焦触发条件
   - 包含具体的症状、情形和上下文
   - **绝不要概括该技能的流程或工作流**（原因请参阅下文的“技能发现优化”）
@@ -16,7 +15,7 @@
 
 ```markdown
 ---
-name: Skill-Name-With-Hyphens
+name: skill-name-with-hyphens
 description: 在 [specific triggering conditions and symptoms] 时使用
 ---
 
@@ -124,12 +123,13 @@ description: 用于使用 React Router 并处理身份验证重定向时
 
 ### 4. Token 效率（关键）
 
-**问题：** getting-started 和经常引用的技能会加载到每一次对话中。每个 Token 都至关重要。
+**问题：** 会话启动时注入的技能会加载到每次对话中。按需加载的 `SKILL.md` 一旦加载，每个 Token 都与对话历史争用上下文。压缩后，Claude Code 重新附加每个调用过的技能时只保留前 20,000 个字符。超出部分会从上下文消失，除非 Agent 重新读取文件。
 
-**目标字数：**
-- getting-started 工作流：每个 <150 词
-- 经常加载的技能：总计 <200 词
-- 其他技能：<500 词（仍需简洁）
+**篇幅限制：**
+- **每次会话都加载的技能和引导技能：** 目标少于 500 词（`wc -w path/to/skill/SKILL.md`），因为每次会话都要承担每一行的开销。
+- **按需加载的 `SKILL.md`：** 小于 20,000 字节（`wc -c path/to/skill/SKILL.md`）。Superpowers 仓库使用 `tests/skill-size/test-skill-size.sh` 对所有技能强制执行此上限。
+- 把大篇幅参考材料或条件流程移入 `references/`，让 Agent 只在需要时从磁盘重新读取。
+- 只写那些不明确告知，Agent 就不会知道或执行的内容。
 
 **技巧：**
 
@@ -172,9 +172,14 @@ search-conversations 支持多种模式和筛选器。运行 --help 了解详情
 
 **验证：**
 ```bash
-wc -w skills/path/SKILL.md
-# getting-started 工作流：目标是每个少于 150 个词
-# 其他经常加载的内容：目标是总计少于 200 个词
+# 每次会话都加载的技能和引导技能：目标少于 500 词
+wc -w path/to/bootstrap-skill/SKILL.md
+
+# 每份 SKILL.md 都必须小于 20,000 字节
+wc -c path/to/skill/SKILL.md
+
+# 在 Superpowers 仓库中工作时：
+bash tests/skill-size/test-skill-size.sh
 ```
 
 **根据你所做的事情或核心洞见来命名：**

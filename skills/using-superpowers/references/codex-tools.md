@@ -1,15 +1,8 @@
 ## 子 Agent 分派需要多 Agent 支持
 
-添加到你的 Codex 配置（`~/.codex/config.toml`）中：
+具体能获得哪些工具取决于模型预设选择的多 Agent 版本（当前预设运行 V2，旧预设运行 V1）。当实际工具列表与任何表格（包括本文件）不一致时，以实际工具列表为准。
 
-```toml
-[features]
-multi_agent = true
-```
-
-这将启用 `dispatching-parallel-agents` 和 `subagent-driven-development` 等技能使用的多 Agent 工具。具体能获得哪些工具取决于模型预设选择的多 Agent 版本（当前预设运行 V2，旧预设运行 V1）。当实际工具列表与任何表格（包括本文件）不一致时，以实际工具列表为准。
-
-- **派生：** 使用 `spawn_agent {fork_turns: "none"}` 为子 Agent 提供干净上下文；默认的 `"all"` 会把完整对话复制给子 Agent。在 Codex 0.145+ 中，`~/.codex/agents/` 下的角色文件会通过 `agent_type` 附加到隔离分支。完整历史分支可接受 `model` 和 `reasoning_effort` 覆盖（只有 `agent_type` 会被拒绝）；隔离分支是 SDD 默认方式，目的是保持上下文干净，而不是因为覆盖参数需要它。
+- **派生：** 使用 `spawn_agent {fork_turns: "none"}` 为子 Agent 提供干净上下文；默认的 `"all"` 会把完整对话复制给子 Agent。在 Codex 0.145+ 中，`~/.codex/agents/` 下的角色文件会通过 `agent_type` 附加到隔离分支。完整历史分支（`fork_turns: "all"`）拒绝覆盖 `model`、`reasoning_effort` 和 `agent_type`。要覆盖这些参数，请使用 `fork_turns: "none"`。
 - **修复轮次：** 使用 `followup_task` 恢复实现者——它会传递消息、触发一轮执行，并透明地重新加载被运行平台驱逐的子 Agent。不要因为“无法再次给派生 Agent 发消息”就派遣新的实现者；V2 始终支持这种恢复。
 - **生命周期：** V2 没有 `close_agent`。需要槽位时，已完成的子 Agent 会自动被驱逐；不关闭它们没有成本。只有 V1 会话拥有 `close_agent`——在 V1 中，审查返回后关闭审查者，每项任务审查通过后关闭实现者。
 - **模型名称：** 未检查当前 `spawn_agent` 允许列表前，绝不要从技能、表格或旧会话复制模型名称；V2 只接受兼容 V2 的预设，对其他名称会直接报错。
@@ -47,7 +40,9 @@ BRANCH=$(git branch --show-current)
 - `GIT_DIR != GIT_COMMON` → 已经位于链接工作树中（跳过创建）
 - `BRANCH` 为空 → detached HEAD（无法从沙箱创建分支/推送/创建 PR）
 
-有关每个技能如何使用这些信号，请参阅 `using-git-worktrees` 的步骤 0 和 `finishing-a-development-branch` 的步骤 1。
+有关每个技能如何使用这些信号，请参阅 `using-git-worktrees` 的步骤 0 和 `finishing-a-development-branch` 的步骤 2。
+
+在 Codex App 中，手动执行 `git worktree add` 后，App 任务仍绑定父检出目录。即使命令在其他位置写入，差异视图、分支和 PR 控件仍显示父目录的状态。原生任务或工作树工具可能延迟加载，判定步骤 1a 不适用前先搜索工具目录。如果仍需使用 `git worktree add`，首次写入前告知人类伙伴。Codex CLI 的 `create_worktree` 也不会移动任务。所有操作都要在它返回的 `workspaceRoot` 中进行。若要从远端默认分支以外的基准开始，传入 `ref`。
 
 ## Codex App 收尾
 

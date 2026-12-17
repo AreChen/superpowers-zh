@@ -13,7 +13,7 @@
 | 按名称查找文件 | 使用带有 `glob` 的 `search` |
 | 获取 URL | `web_fetch` |
 | 搜索网页 | `web_search` |
-| 调用技能 | 使用 `read_file` 读取 `skills/<name>/SKILL.md`，或使用原生技能工具 |
+| 调用技能 | 使用 `read_file` 读取 `skills/<name>/SKILL.md`，或使用 `read_skill` |
 | 派发子 Agent（`Subagent (general-purpose):` 模板） | 填好提示词后使用 `subagent_spawn` |
 | 任务跟踪（“创建待办事项”、“标记完成”） | `write_todos` 或用 `bash` 管理的任务文件 |
 | 向用户提问 | `request_user_input` |
@@ -24,7 +24,7 @@
 
 ## 技能调用
 
-Muse 通过 `muse skills` 提供原生技能支持。要调用 Superpowers 技能，请读取其 `SKILL.md` 并遵循其中的指令。引导技能（`using-superpowers`）会通过插件钩子在 `SessionStart` 时自动注入——你已经在遵循它，不要重新加载它。
+Muse 使用 `read_skill` 加载技能。传入技能目录显示的 ID 或路径（也可以直接读取其 `SKILL.md`）。引导技能（`using-superpowers`）会通过插件钩子在 `SessionStart` 时自动注入——你已经在遵循它，不要重新加载它。
 
 ## 子 Agent 派发
 

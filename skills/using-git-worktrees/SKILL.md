@@ -21,10 +21,13 @@ description: 在开始需要与当前工作区隔离的功能开发时，或在�
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
 BRANCH=$(git branch --show-current)
+START_HEAD=$(git rev-parse --verify HEAD 2>/dev/null || echo unborn)
+printf 'GIT_DIR=%s\nGIT_COMMON=%s\nBRANCH=%s\nSTART_HEAD=%s\n' "$GIT_DIR" "$GIT_COMMON" "$BRANCH" "$START_HEAD"
 ```
 
-**子模块防护：** 在 git 子模块中，`GIT_DIR != GIT_COMMON` 同样成立。在断定
-“已经位于工作树中”之前，请验证你并非位于子模块中：
+记下输出的 `START_HEAD`（下文的 `<START_HEAD>`），第 1a 步用原生工具创建工作树时会用到。
+
+**子模块防护：** 在断定“已经位于工作树中”之前，请验证你并非位于子模块中：
 
 ```bash
 # If this returns a path, you're in a submodule, not a worktree — treat as normal repo
@@ -53,11 +56,26 @@ git rev-parse --show-superproject-working-tree 2>/dev/null
 ### 1a. 原生工作树工具（首选）
 
 用户已经要求使用隔离工作区（第 0 步中的同意）。你是否已经有创建工作树的方法？
-它可能是名为 `EnterWorktree`、`WorktreeCreate` 的工具、`/worktree` 命令，
-或 `--worktree` 标志。如果有，请使用它并跳到第 2 步。
+它可能是 `EnterWorktree`、`create_worktree` 之类的工具、`/worktree` 命令或 `--worktree` 标志。如果有，请使用它（若支持指定基准引用或修订版本，传入 `<START_HEAD>`），然后在第 2 步前核实基准提交。
 
 原生工具会自动处理目录放置、分支创建和清理。当你拥有原生工具时，使用
 `git worktree add` 会创建运行平台无法看到或管理的幽灵状态。
+
+**在新工作树中操作。** 有些工具（如 `EnterWorktree`）会将会话移入新工作树，有些（如 `create_worktree`）会让你留在原检出目录并返回新路径。以下基准检查、第 2 步、第 3 步及后续所有工作都要在新工作树路径中进行。
+
+**在第 2 步前核实基准提交。** 若 `<START_HEAD>` 为 `unborn`，跳过此检查。原生工具可能从远端默认分支创建工作树，遗漏尚未推送的本地提交，例如刚写好的计划。在新工作树中运行：
+
+```bash
+if [ "$(git rev-parse HEAD)" != "<START_HEAD>" ]; then
+    if git merge-base --is-ancestor HEAD "<START_HEAD>"; then
+        git merge --ff-only "<START_HEAD>"
+    elif ! git merge-base --is-ancestor "<START_HEAD>" HEAD; then
+        echo "DIVERGED: worktree=$(git rev-parse --short HEAD) start=<START_HEAD>"
+    fi
+fi
+```
+
+若输出 `DIVERGED:` 或 `git merge --ff-only` 失败，请停下，在重置任何内容前先询问人类伙伴以哪个提交为基础。否则继续执行第 2 步。
 
 只有在没有原生工作树工具可用时，才继续执行步骤 1b。
 
@@ -83,13 +101,15 @@ git rev-parse --show-superproject-working-tree 2>/dev/null
 
 #### 安全验证（仅限项目本地目录）
 
-**创建工作树前，必须验证该目录已被忽略：**
+选定目录在仓库外时跳过此检查，例如指令指定的外部路径（`git check-ignore` 在仓库外返回 128）。
+
+**创建工作树前，必须验证选定的项目本地目录已被忽略**（替换为上面选定的目录，如 `.worktrees`）：
 
 ```bash
-git check-ignore -q .worktrees 2>/dev/null || git check-ignore -q worktrees 2>/dev/null
+git check-ignore -q "<project-local-worktree-dir>/"
 ```
 
-**如果未被忽略：** 将其添加到 .gitignore，提交该更改，然后继续。
+**如果未被忽略（退出码 1）：** 将其添加到 `.gitignore`，提交该更改，然后继续。
 
 **为何至关重要：** 防止意外将工作树内容提交到仓库。
 
@@ -97,10 +117,10 @@ git check-ignore -q .worktrees 2>/dev/null || git check-ignore -q worktrees 2>/d
 
 ```bash
 # Determine path based on chosen location
-path="$LOCATION/$BRANCH_NAME"
+worktree_path="$LOCATION/$BRANCH_NAME"
 
-git worktree add "$path" -b "$BRANCH_NAME"
-cd "$path"
+git worktree add "$worktree_path" -b "$BRANCH_NAME"
+cd "$worktree_path"
 ```
 
 **沙箱回退方案：** 如果 `git worktree add` 因权限错误（沙箱拒绝）而失败，请告诉用户
@@ -119,7 +139,7 @@ if [ -f Cargo.toml ]; then cargo build; fi
 
 # Python
 if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-if [ -f pyproject.toml ]; then poetry install; fi
+if [ -f poetry.lock ] || grep -q '\[tool\.poetry\]' pyproject.toml 2>/dev/null; then poetry install; fi
 
 # Go
 if [ -f go.mod ]; then go mod download; fi
@@ -154,6 +174,7 @@ npm test / cargo test / pytest / go test ./...
 | 位于子模块中 | 按普通仓库处理（第 0 步防护） |
 | 有原生工作树工具可用 | 使用它（步骤 1a） |
 | 没有原生工具 | 使用 Git 工作树回退方案（步骤 1b） |
+| 计划涉及多个仓库 | 每个仓库各建一个对应工作树，使用相同的分支名 |
 | `.worktrees/` 存在 | 使用它（验证已被忽略） |
 | `worktrees/` 存在 | 使用它（验证已被忽略） |
 | 两者都存在 | 使用 `.worktrees/` |

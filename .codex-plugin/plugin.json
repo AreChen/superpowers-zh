@@ -1,6 +1,6 @@
 {
   "name": "superpowers",
-  "version": "7.0.2-zh.1",
+  "version": "7.1.0-zh.1",
   "description": "面向 Agent 的中文技能框架与软件开发方法论：规划、TDD、系统化调试和协作工作流。",
   "author": {
     "name": "Jesse Vincent",
@@ -24,7 +24,7 @@
   "hooks": {},
   "interface": {
     "displayName": "Superpowers 中文版",
-    "shortDescription": "面向编程 Agent 的规划、TDD、调试与交付工作流",
+    "shortDescription": "规划、TDD 与调试",
     "longDescription": "使用 Superpowers 中文版引导 Agent 完成头脑风暴、实施规划、测试驱动开发、系统化调试、并行执行、代码审查和分支收尾工作流。",
     "developerName": "Jesse Vincent",
     "category": "Developer Tools",
@@ -38,6 +38,7 @@
       "让我们给这个项目添加一个功能。"
     ],
     "websiteURL": "https://github.com/AreChen/superpowers-zh",
+    "supportURL": "https://github.com/AreChen/superpowers-zh/issues",
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "termsOfServiceURL": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
     "brandColor": "#F59E0B",
